@@ -15,3 +15,11 @@ A responsive coffee shop website built with HTML, CSS, and JavaScript.
 
 ## Author
 Razia Ishaqzai
+
+## Screenshots
+
+### Home Page
+![Home Page](alpha%20(1).png)
+
+### Another View
+![Another View](alpha%20(2).png)
