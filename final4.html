@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Alpha Coffee</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+   
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+    <h1>
+        <img src="logo.png" class="logo-icon" alt="Logo">
+    </h1>
+</div>
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="openAddModal()">+ Add New Product</button>
+        <button class="nav-btn" onclick="loadSampleProducts()">Load Sample</button>
+        <button class="dark-btn" onclick="toggleDarkMode()" id="darkModeBtn">
+        <img src="moon.png" class="dark-icon" style="width:22px; height:22px;">
+        </button>
+    </div>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>Welcome to Alpha coffee</h1>
+        <p>Manage, explore, and elevate your coffee experience</p>
+    </div>
+</section>
+
+<div class="controls">
+    <input type="text" id="searchInput" placeholder=" Search products..." onkeyup="renderProducts()">
+    <select id="categoryFilter" onchange="renderProducts()">
+        <option value="">All Categories</option>
+    </select>
+    <select id="sortSelect" onchange="renderProducts()">
+        <option value="">Sort by Price</option>
+        <option value="low"> Price: Low to High</option>
+        <option value="high"> Price: High to Low</option>
+    </select>
+    <span id="productCount" style="font-weight:bold;"></span>
+</div>
+
+<div id="productsContainer" class="products"></div>
+
+<div class="showcase">
+    <button class="nav left" onclick="prevSlide()">❮</button>
+    <div class="slider" id="slider">
+        <div class="slide"><img src="1.jpg" alt="Coffee" onerror="this.src='9.jpg'"></div>
+        <div class="slide"><img src="2.jpg" alt="Coffee" onerror="this.src='11.jpg'"></div>
+        <div class="slide"><img src="3.jpg" alt="Coffee" onerror="this.src='26.jpg'"></div>
+        <div class="slide"><img src="4.jpg" alt="Coffee" onerror="this.src='27.jpg'"></div>
+        <div class="slide"><img src="5.jpg" alt="Coffee" onerror="this.src='31.jpg'"></div>
+        <div class="slide"><img src="9.jpg" alt="Coffee" onerror="this.src='32.jpg'"></div>
+        <div class="slide"><img src="33.jpg" alt="Coffee" onerror="this.src='33.jpg'"></div>
+    </div>
+    <button class="nav right" onclick="nextSlide()">❯</button>
+</div>
+
+<div class="story-section">
+    <div class="story-card">
+        <img class="story-img" src="11.jpg" alt="Coffee Story" onerror="this.src='2.jpg'">
+        <div class="story-text">
+            <h2>Our Story</h2>
+            <p>Coffee Break is an online coffee store that offers the widest selection of specialty coffees from around the world. From medium-dark roast to flavored espresso beans, we provide high quality products for every coffee lover.</p>
+            <a href="#">More</a>
+        </div>
+    </div>
+</div>
+
+<div class="reviews-section">
+    <h2>Customer Reviews</h2>
+    <div class="reviews-container">
+        <div class="review-card">
+            <img src="pm2.jpg" onerror="this.src='35.jpg'">
+            <h3>Sara Ahmadi</h3>
+            <div class="stars">★★★★☆</div>
+            <p>The coffees here are so fresh and high quality.</p>
+        </div>
+        <div class="review-card">
+            <img src="pn2.jpg" onerror="this.src='33.jpg'">
+            <h3>Ali Airfan</h3>
+            <div class="stars">★★★★★</div>
+            <p>The best espresso I've ever had.</p>
+        </div>
+        <div class="review-card">
+            <img src="pm.jpg" onerror="this.src='33.jpg'">
+            <h3>Maryam Shrif</h3>
+            <div class="stars">★★★☆☆</div>
+            <p>Fast delivery and excellent taste!</p>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p> Phone: <a href="#">+93700882315</a></p>
+    <p>© 2026 Alpha Coffee </p>
+    <div>
+        <a href="#">About Us</a> | <a href="#">Contact Us</a> | <a href="#">Terms</a>
+    </div>
+    <p> Email: <a href="mailto:info@coffeemanager.com">info@coffee.com</a></p>
+</footer>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle">Add New Product</h3>
+        <input type="text" id="prodName" placeholder="Product Name *">
+        <input type="text" id="prodCategory" placeholder="Category">
+        <input type="number" id="prodPrice" placeholder="Price ($) *">
+        <input type="number" id="prodQty" placeholder="Quantity">
+        <textarea id="prodDesc" placeholder="Description" rows="3"></textarea>
+        <input type="file" id="prodImage" accept="image/*">
+        <button onclick="saveProduct()"> Save Product</button>
+        <button onclick="closeModal()" style="background:#aaa;"> Cancel</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
